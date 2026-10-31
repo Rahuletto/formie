@@ -74,7 +74,7 @@ Here are the questions:
 
 `
 
-  formData.questions.forEach((question, index) => {
+  formData.questions.forEach((question) => {
     prompt += JSON.stringify(question)
   })
 

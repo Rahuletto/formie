@@ -55,6 +55,19 @@ It can handle surveys, applications, or any other type of form on Google Forms. 
    - Enable "Developer mode"
    - Click "Load unpacked" and select the `build` folder
 
+### Linting and formatting
+
+```bash
+bun run lint         # oxlint
+bun run lint:fix     # oxlint --fix
+bun run format       # oxfmt
+bun run format:check # oxfmt --check
+```
+
+Lint rules live in `.oxlintrc.json`. The `.oxfmtrc.json` settings mirror the existing
+Prettier configuration so formatting stays stable; Prettier and its import-sorting
+plugin are still kept for the existing tooling.
+
 > [!IMPORTANT]
 > The extension will **not** be available on the Chrome Web Store or Edge Add-ons store as this can violate their T&C.
 
