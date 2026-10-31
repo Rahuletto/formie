@@ -7,7 +7,11 @@
   "scripts": {
     "dev": "plasmo dev",
     "build": "plasmo build",
-    "package": "plasmo package"
+    "package": "plasmo package",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
   "dependencies": {
     "@ai-sdk/google": "^2.0.115",
@@ -25,6 +29,8 @@
     "@types/react": "18.2.48",
     "@types/react-dom": "18.2.18",
     "autoprefixer": "^10.4.21",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "postcss": "^8.5.3",
     "prettier": "3.2.4",
     "tailwindcss": "3",

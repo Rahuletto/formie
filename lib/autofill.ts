@@ -11,7 +11,7 @@ export function autoFillAnswer(answer: AnswerResponse[]) {
     setTimeout(() => {
       try {
         fn()
-      } catch (error) {}
+      } catch {}
     }, delay)
   }
 
@@ -38,7 +38,6 @@ export function autoFillAnswer(answer: AnswerResponse[]) {
     }
   }
 
-  
   function getQuestionTypeAndOptions(container: Element, questionFull: string) {
     const hasRatingScale = ["Excellent", "Good", "Average", "Poor"].every(
       (rating) => questionFull.includes(rating)
@@ -92,7 +91,6 @@ export function autoFillAnswer(answer: AnswerResponse[]) {
     return { type: "unknown" as const, options: [] }
   }
 
-  
   function normalizeAnswers(answer: string | Answer | Answer[]): Answer[] {
     if (typeof answer === "string") {
       return [{ id: -1, answer }]
@@ -100,7 +98,6 @@ export function autoFillAnswer(answer: AnswerResponse[]) {
     return Array.isArray(answer) ? answer : [answer]
   }
 
-  
   function handleMultipleChoice(container: Element, answersToApply: Answer[]) {
     const inputElements = container.querySelectorAll(
       ".docssharedWizToggleLabeledLabelText, .ulDsOb, .nWQGrd, .oyXaNc"
@@ -119,7 +116,6 @@ export function autoFillAnswer(answer: AnswerResponse[]) {
     })
   }
 
-  
   function handleCheckbox(container: Element, answersToApply: Answer[]) {
     const inputElements = container.querySelectorAll(
       'input[type="radio"], input[type="checkbox"], [role="radio"], [role="checkbox"]'
@@ -134,7 +130,6 @@ export function autoFillAnswer(answer: AnswerResponse[]) {
     })
   }
 
-  
   function handleDropdownInteraction(element: HTMLElement, answerId: number) {
     element.click()
     dispatchEvents(element, ["mousedown", "mouseup"])
@@ -144,7 +139,6 @@ export function autoFillAnswer(answer: AnswerResponse[]) {
     }, 200)
   }
 
-  
   function handleDropdownOptions(answerId: number) {
     const dropdownOptions = document.querySelectorAll(
       '.OA0qNb > [role="option"], .MocG8c [role="option"], .vRMGwf option, [role="listbox"] [role="option"]'
@@ -162,13 +156,11 @@ export function autoFillAnswer(answer: AnswerResponse[]) {
       }
     })
 
-    
     if (dropdownOptions.length === 0) {
       handleAriaLabelListbox(answerId)
     }
   }
 
-  
   function handleAriaLabelListbox(answerId: number) {
     const listbox = document.querySelector('[role="listbox"]')
     if (!listbox) return
@@ -194,7 +186,6 @@ export function autoFillAnswer(answer: AnswerResponse[]) {
     })
   }
 
-  
   function handleDropdown(container: Element, answersToApply: Answer[]) {
     const ansObject = answersToApply[0]
     if (!ansObject) return
@@ -224,7 +215,6 @@ export function autoFillAnswer(answer: AnswerResponse[]) {
     }
   }
 
-  
   function handleTextInput(container: Element, answersToApply: Answer[]) {
     const ansObject = answersToApply[0]
     if (!ansObject) return
@@ -264,18 +254,6 @@ export function autoFillAnswer(answer: AnswerResponse[]) {
       if (!fromAnswer?.answer) return
 
       const questionFull = container.textContent?.trim() || ""
-      const questionElement = container.querySelector(
-        ".freebirdFormviewerViewItemsItemItemTitle, .m7w28, [role='heading'], .freebirdFormviewerComponentsQuestionBaseTitle, .M0HnIe, .z6Bv3b"
-      )
-
-      const questionText =
-        questionElement?.textContent?.trim() ||
-        questionFull
-          .match(
-            /\d+\.\s+(.*?)(?:Excellent|Good|Average|Poor|Very Poor|\*)/
-          )?.[1]
-          ?.trim() ||
-        `Question ${index + 1}`
 
       const { type: questionType } = getQuestionTypeAndOptions(
         container,
@@ -283,7 +261,6 @@ export function autoFillAnswer(answer: AnswerResponse[]) {
       )
       const answersToApply = normalizeAnswers(fromAnswer.answer)
 
-      
       const handlers = {
         multiple_choice: () => handleMultipleChoice(container, answersToApply),
         checkbox: () => handleCheckbox(container, answersToApply),
